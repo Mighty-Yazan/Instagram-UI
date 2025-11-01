@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:youtube_explaination/Screens/login.dart';
+import 'package:youtube_explaination/feature/auth/login/view/login.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});

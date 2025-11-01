@@ -1,11 +1,8 @@
-import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'package:youtube_explaination/Screens/home_screen.dart';
-import 'package:youtube_explaination/Screens/signup.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:youtube_explaination/core/utils/shared_preferences_helper.dart';
+import '../provider/login_provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -18,10 +15,11 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   bool isRememberMe = false;
-  bool isLoading = false;
 
   @override
   Widget build(BuildContext context) {
+    final loginProvider = Provider.of<LoginProvider>(context);
+
     var h = MediaQuery.of(context).size.height;
     var w = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -48,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                Icon(Icons.ac_unit),
+                Icon(Icons.ac_unit_outlined),
                 Text(
                   "welcome".tr(),
                   style: TextStyle(color: Colors.blue, fontSize: 25),
@@ -107,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Text("test"),
                 ),
 
-                isLoading
+                loginProvider.isLoading
                     ? CircularProgressIndicator()
                     : ElevatedButton(
                   onPressed: () async {
@@ -115,10 +113,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     await SharedPreferences.getInstance();
                     await prefs.setBool('isRememberMe', isRememberMe);
 
-                    // login(
-                    //   phone: emailController.text,
-                    //   password: passwordController.text,
-                    // );
+                    loginProvider.login(
+                      phone: emailController.text,
+                      password: passwordController.text,
+                    );
                   },
 
                   child: Text("login"),

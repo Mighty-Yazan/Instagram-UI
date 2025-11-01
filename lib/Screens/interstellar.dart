@@ -131,7 +131,15 @@ class _InterstellarMovieScreenState extends State<InterstellarMovieScreen>
           // Video Background
           if (_isVideoInitialized)
             Positioned.fill(
-              child: VideoPlayer(_videoController),
+              child: FittedBox(
+                fit: BoxFit.cover,
+                clipBehavior: Clip.hardEdge,
+                child: SizedBox(
+                  width: _videoController.value.size.width,
+                  height: _videoController.value.size.height,
+                  child: VideoPlayer(_videoController),
+                ),
+              ),
             )
           else
             Positioned.fill(
@@ -142,6 +150,7 @@ class _InterstellarMovieScreenState extends State<InterstellarMovieScreen>
                 ),
               ),
             ),
+
 
 
 
